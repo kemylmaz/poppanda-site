@@ -33,6 +33,61 @@ export interface Game {
 
 export const games: Game[] = [
   {
+    slug: 'pattern-rescue',
+    playable: true,
+    playUrl: '/play/pattern-rescue/',
+    title: 'Pattern Rescue',
+    tagline: {
+      en: 'Wash a path through the dust. You only get to walk it once.',
+      tr: 'Tozun içinden bir yol aç. O yoldan yalnızca bir kez geçebilirsin.',
+    },
+    description: [
+      {
+        en: 'Drag from the brush to wash a path across a dusty rug and the character follows it to the star. Every tile you clean costs a drop of water, and a cleaned tile can never be used again, so your own trail turns into the wall you have to plan around.',
+        tr: 'Fırçadan sürükleyerek tozlu halıda bir yol aç; karakter o yolu takip edip yıldıza gider. Temizlediğin her kare bir damla su harcar ve bir daha kullanılamaz, yani kendi izin etrafından planlaman gereken duvara dönüşür.',
+      },
+      {
+        en: 'Thirty levels, and the difficulty is measured rather than guessed. A search tool scores candidate boards on how many shortest routes they have, because one route means the player has to find that line and not merely a line, and only boards with one or two survive. From level sixteen the rug hides gems that must be washed before the star will open; those levels are proved by a solver that plays under the real rules, since a route that never reuses a cell is not something a distance estimate can promise.',
+        tr: 'Otuz bölüm, ve zorluk tahminle değil ölçümle ayarlandı. Bir arama aracı aday tahtaları kaç tane en kısa rotaya sahip olduklarına göre eliyor: tek rota, oyuncunun herhangi bir yolu değil o yolu bulması demek. Yalnızca bir ya da iki rotası olanlar kalıyor. On altıncı bölümden sonra halı, yıldız açılmadan yıkanması gereken mücevherler saklıyor; o bölümler gerçek kuralla oynayan bir çözücüyle kanıtlanıyor, çünkü hiçbir kareyi tekrar kullanmayan bir rotayı mesafe hesabı vaat edemez.',
+      },
+    ],
+    status: 'prototype',
+    year: '2026',
+    role: { en: 'Design, code', tr: 'Tasarım, kod' },
+    engine: 'Unity',
+    platforms: ['Web', 'Mobile'],
+    accent: '#5CBDEA',
+    cover: '/media/games/pattern-rescue-icon-v2.webp',
+  },
+  {
+    slug: 'minibus-match',
+    playable: true,
+    playUrl: '/play/minibus-match/',
+    title: 'Minibus Match',
+    tagline: {
+      en: 'Read the seat order. Park the ones who do not fit.',
+      tr: 'Koltuk sırasını oku. Sığmayanları durakta beklet.',
+    },
+    description: [
+      {
+        en: 'Tap the passenger at the front of a queue and send them to the minibus. The bus shows which colours it wants and the order it wants them in, so anyone who does not fit waits at the four-slot stop instead. Fill the stop and you are stuck.',
+        tr: 'Kuyruğun önündeki yolcuya dokun ve minibüse gönder. Minibüs hangi renkleri hangi sırayla istediğini gösteriyor; sıraya uymayan durakta bekliyor. Dört kişilik durak dolarsa tıkanırsın.',
+      },
+      {
+        en: 'The first of a prototype series, built in a few days. Difficulty is measured rather than guessed: every level is played thousands of times by a bot that taps at random and by one that reads the seat order, and a level only ships when the second one wins far more often than the first.',
+        tr: 'Prototip serisinin ilki, birkaç günde yapıldı. Zorluk tahminle değil ölçümle ayarlandı: her bölüm, rastgele dokunan bir bot ve koltuk sırasını okuyan bir bot tarafından binlerce kez oynanıyor. Bölüm ancak ikincisi belirgin biçimde daha çok kazanıyorsa yayınlanıyor.',
+      },
+    ],
+    status: 'prototype',
+    year: '2026',
+    role: { en: 'Design, code', tr: 'Tasarım, kod' },
+    engine: 'Unity',
+    platforms: ['Web', 'Mobile'],
+    accent: '#F7B21B',
+    cover: '/media/games/minibus-match-icon.webp',
+    sourceUrl: 'https://github.com/kemylmaz/minibus-match',
+  },
+  {
     slug: 'meat-and-eat',
     playable: true,
     playUrl: '/play/meat-and-eat/',
@@ -83,7 +138,7 @@ export const games: Game[] = [
     slug: 'minibus-tycoon',
     playable: true,
     playUrl: 'https://game.poppanda.net',
-    title: 'Minibüs Tycoon — All Aboard!',
+    title: 'All Aboard!',
     tagline: {
       en: 'Drive the route yourself, then hire someone who drives it better.',
       tr: 'Hattı önce sen sür, sonra senden iyi sürecek birini işe al.',
