@@ -1,0 +1,66 @@
+---
+/** Message form. The Worker (worker/contact.js) mails it; the address itself is never on the page. */
+import { t as tr, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = tr(lang);
+---
+<section class="contact split" id="contact">
+  <h2>{t('contactTitle')}</h2>
+  <div>
+    <form action="/api/contact" method="post" data-contact data-busy={t('sending')}>
+      <input type="hidden" name="lang" value={lang} />
+      <p class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+      <p><label for="c-name">{t('fullName')}</label><input id="c-name" name="name" required maxlength="100" autocomplete="name" /></p>
+      <p><label for="c-email">{t('email')}</label><input id="c-email" name="email" type="email" required maxlength="200" autocomplete="email" /></p>
+      <p><label for="c-phone">{t('phone')} <span class="soft">{t('optional')}</span></label><input id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" /></p>
+      <p class="wide"><label for="c-message">{t('message')}</label><textarea id="c-message" name="message" required maxlength="5000" rows="5"></textarea></p>
+      <p class="wide send"><button class="btn">{t('send')}</button><span class="soft">{t('contactUse')}</span></p>
+    </form>
+    <p class="note" id="failed" role="alert" tabindex="-1" data-failed>{t('contactFailed')}</p>
+    <p class="note lead" id="sent" role="status" tabindex="-1" data-sent>{t('contactSent')}</p>
+  </div>
+</section>
+<style>
+  form { display: grid; gap: 1.25rem 1.5rem; }
+  form[hidden] { display: none; }
+  form p { max-width: none; }
+  label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+  label span { font-weight: 400; }
+  input, textarea {
+    display: block; width: 100%; min-height: 3rem; padding: 0.65rem 0.85rem; font: inherit; color: inherit;
+    background: transparent; border: 1px solid var(--soft); border-radius: 6px;
+  }
+  textarea { resize: vertical; min-height: 9rem; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+  button { border: 0; cursor: pointer; }
+  button:disabled { cursor: default; opacity: 0.6; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+  .trap { position: absolute; left: -999rem; }
+  /* shown by the script, or by the address (#sent, #failed) when scripts are off */
+  .note { display: none; }
+  .note.on, .note:target { display: block; }
+  #failed { margin-top: 1.25rem; font-weight: 600; }
+  @media (min-width: 48rem) { form { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button')!, label = button.textContent;
+    const failed = document.querySelector<HTMLElement>('[data-failed]')!, sent = document.querySelector<HTMLElement>('[data-sent]')!;
+    failed.classList.remove('on');
+    button.disabled = true;
+    button.textContent = form.dataset.busy!;
+    let ok = false;
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { accept: 'application/json' } });
+      ok = r.ok && (await r.json()).ok === true;
+    } catch {}
+    button.disabled = false;
+    button.textContent = label;
+    if (ok) form.hidden = true;
+    const note = ok ? sent : failed;
+    note.classList.add('on');
+    note.focus({ preventScroll: !ok });
+  });
+</script>

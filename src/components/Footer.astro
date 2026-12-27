@@ -1,18 +1,18 @@
 ---
-import { site } from '../data/site';
+import Contact from './Contact.astro';
 import { member } from '../data/member';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 ---
 <footer class="wrap">
-  <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+  <Contact lang={lang} />
   <ul>{member.links.map(([name, url]) => <li><a href={url} rel="me noopener">{name}</a></li>)}</ul>
   <p class="soft">{lang === 'en' ? 'Kemplete, Bandırma, Türkiye' : 'Kemplete, Bandırma'}</p>
 </footer>
 <style>
-  footer { padding-block: clamp(5rem, 9vw, 9rem) 2.5rem; display: grid; gap: 1.5rem 3rem; align-items: end; }
-  .mail { font-size: var(--h2); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; justify-self: start; text-decoration-thickness: 0.05em; overflow-wrap: anywhere; }
+  footer { padding-block: clamp(5rem, 9vw, 9rem) 2.5rem; display: grid; gap: 1.5rem 3rem; align-items: baseline; }
+  footer > :global(.contact) { grid-column: 1 / -1; margin-bottom: clamp(2rem, 4vw, 4rem); }
   ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   li a { display: inline-block; padding-block: 0.5rem; }
-  @media (min-width: 60rem) { footer { grid-template-columns: auto 1fr; } ul { justify-content: end; } }
+  @media (min-width: 60rem) { footer { grid-template-columns: 1fr auto; } ul { order: 1; } }
 </style>

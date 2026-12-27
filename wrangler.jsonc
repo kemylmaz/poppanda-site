@@ -11,5 +11,8 @@
     "not_found_handling": "404-page",
     // everything goes through the Worker so that the old domain stays empty
     "run_worker_first": true
-  }
+  },
+  // contact form: mail to the verified address, at most five messages a minute per visitor
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1421", "simple": { "limit": 5, "period": 60 } }]
 }

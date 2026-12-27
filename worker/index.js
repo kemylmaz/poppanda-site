@@ -1,3 +1,5 @@
+import { contact } from './contact.js';
+
 /** Runs before the static files. poppanda.net is retired: every address there is an empty page. */
 const RETIRED = new Set(['poppanda.net', 'www.poppanda.net']);
 
@@ -15,6 +17,7 @@ export default {
       url.protocol = 'https:';
       return Response.redirect(url.href, 301);
     }
+    if (url.pathname === '/api/contact') return contact(request, env);
     return env.ASSETS.fetch(request);
   },
 };

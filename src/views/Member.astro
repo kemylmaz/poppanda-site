@@ -6,7 +6,6 @@ import Competitions from '../components/Competitions.astro';
 import portrait from '../assets/member/kemal-yilmaz.png';
 import { flagships } from '../data/games';
 import { member as m } from '../data/member';
-import { site } from '../data/site';
 import { href, t as tr, type Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const t = tr(lang);
@@ -19,7 +18,7 @@ const facts = [[t('tools'), m.tools], [t('languages'), m.languages[lang]], [t('i
       <h1>{m.name}</h1>
       <p class="lead">{m.role[lang]}</p>
       {m.bio.map((p) => <p>{p[lang]}</p>)}
-      <p class="go"><a class="btn" href={m.cv}>{t('cv')}</a><a href={`mailto:${site.email}`}>{t('write')}</a></p>
+      <p class="go"><a class="btn" href={m.cv}>{t('cv')}</a><a href="#contact">{t('write')}</a></p>
     </div>
   </section>
 
