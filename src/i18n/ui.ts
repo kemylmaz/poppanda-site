@@ -10,7 +10,7 @@ const ui = {
   members: { en: 'Members', tr: 'Üyeler' },
   dark: { en: 'Dark mode', tr: 'Karanlık mod' },
   language: { en: 'Language', tr: 'Dil' },
-  homeTitle: { en: 'PC games by Kemal Yılmaz', tr: 'Kemal Yılmaz’dan bilgisayar oyunları' },
+  homeTitle: { en: 'PC games', tr: 'Bilgisayar oyunları' },
   steam: { en: 'Wishlist on Steam', tr: 'Steam’de istek listesine ekle' },
   steamSoon: { en: 'Steam page in preparation', tr: 'Steam sayfası hazırlanıyor' },
   more: { en: 'See the game', tr: 'Oyuna bak' },
