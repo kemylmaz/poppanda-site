@@ -7,6 +7,8 @@ export interface Flagship {
   line: L;
   text: L;
   developer: string;
+  /** made at another studio: its name stands beside the title on the home page */
+  guest?: true;
   part: L;
   genre: L;
   players: L;
@@ -28,6 +30,7 @@ export const flagships: Flagship[] = [
       tr: 'Tütsü sandığını pazarlıkla ucuza kap. Bal kavanozunu yan çevirirsen sandık da arabaya sığar. Bu tek oyunculu roguelite’ta kervanını pazardan pazara sür, desteni kur ve hasar için zar at.',
     },
     developer: 'CNS Games',
+    guest: true,
     part: { en: 'World map, scenes, menus, 3D and relic art, Steam page', tr: 'Dünya haritası, sahneler, menüler, 3D ve kalıntı çizimleri, Steam sayfası' },
     genre: { en: 'Trading, deckbuilding, roguelite', tr: 'Ticaret, deste kurma, roguelite' },
     players: { en: 'Single-player', tr: 'Tek oyunculu' },

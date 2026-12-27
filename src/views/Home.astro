@@ -20,7 +20,7 @@ const t = tr(lang);
               <img src={`/media/${g.slug}/capsule.webp`} alt="" width="1232" height="706" />
               <video muted loop playsinline preload="none" src={`/media/${g.slug}/reel.mp4`} aria-hidden="true" tabindex="-1"></video>
             </span>
-            <h2>{g.title}</h2>
+            <h2>{g.title}{g.guest && <span class="soft"> {g.developer}</span>}</h2>
           </a>
           <p class="soft">{g.release[lang]}</p>
         </li>
@@ -38,6 +38,7 @@ const t = tr(lang);
     /* on the letters' baseline: the p hangs 80 of 366 units below it */
     h1 { font-size: clamp(1.375rem, 0.7rem + 1.5vw, 2.25rem); line-height: 1; padding-bottom: calc(min(14.2vw, 30svh, 18.2rem) * 0.215); }
   }
+  h2 span { display: inline-block; margin-left: 0.6em; font-size: 1rem; font-weight: 400; letter-spacing: 0; }
   .pic { position: relative; display: block; }
   video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
   video.on { opacity: 1; }

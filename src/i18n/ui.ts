@@ -10,7 +10,7 @@ const ui = {
   members: { en: 'Members', tr: 'Üyeler' },
   dark: { en: 'Dark mode', tr: 'Karanlık mod' },
   language: { en: 'Language', tr: 'Dil' },
-  homeTitle: { en: 'PC games', tr: 'Bilgisayar oyunları' },
+  homeTitle: { en: 'Indie game studio', tr: 'Indie game studio' },
   steam: { en: 'Wishlist on Steam', tr: 'Steam’de istek listesine ekle' },
   steamSoon: { en: 'Steam page in preparation', tr: 'Steam sayfası hazırlanıyor' },
   more: { en: 'See the game', tr: 'Oyuna bak' },
