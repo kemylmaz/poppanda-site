@@ -9,8 +9,10 @@ export default {
         headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
       });
     }
-    if (url.hostname === 'www.kemplete.com') {
+    const www = url.hostname === 'www.kemplete.com';
+    if (www || (url.hostname === 'kemplete.com' && url.protocol === 'http:')) {
       url.hostname = 'kemplete.com';
+      url.protocol = 'https:';
       return Response.redirect(url.href, 301);
     }
     return env.ASSETS.fetch(request);
