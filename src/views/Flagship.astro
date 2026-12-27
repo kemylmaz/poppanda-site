@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Reel from '../components/Reel.astro';
+import type { Flagship } from '../data/games';
+import { href, t as tr, type Lang } from '../i18n/ui';
+const { lang, game: g } = Astro.props as { lang: Lang; game: Flagship };
+const t = tr(lang);
+const src = (n: number) => `/media/${g.slug}/${n}.webp`;
+const facts = [[t('developer'), g.developer], [t('myPart'), g.part[lang]], [t('genre'), g.genre[lang]], [t('players'), g.players[lang]], [t('release'), g.release[lang]]];
+---
+<Base lang={lang} path={`/games/${g.slug}`} title={g.full} description={g.text[lang]} accent={g.accent} image={`/media/${g.slug}/capsule.webp`}>
+  <div class="wrap">
+    <h1>{g.full}</h1>
+    <div class="store">
+      <section class="media" aria-label={t('media')} data-gallery>
+        <div class="stage"><Reel slug={g.slug} lang={lang} label={g.full} /><img hidden width="1600" height="900" alt="" /></div>
+        <ul>
+          <li><a href={`/media/${g.slug}/reel.mp4`} aria-label={t('video')} aria-current="true" data-video><img src={`/media/${g.slug}/poster.webp`} alt="" width="160" height="90" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></a></li>
+          {g.shots.map((s) => <li><a href={src(s.n)} aria-label={`${t('shot')}: ${s.alt[lang]}`} data-alt={s.alt[lang]}><img src={src(s.n)} alt="" width="160" height="90" loading="lazy" /></a></li>)}
+        </ul>
+      </section>
+      <div class="side">
+        <img src={`/media/${g.slug}/capsule.webp`} alt="" width="1232" height="706" />
+        <p>{g.text[lang]}</p>
+        <dl>{facts.map(([k, v]) => <div><dt class="soft">{k}</dt><dd>{v}</dd></div>)}</dl>
+        {g.steam ? <a class="btn" href={g.steam}>{t('steam')}</a> : <p class="soon">{t('steamSoon')}</p>}
+      </div>
+    </div>
+    <div class="features">
+      {g.features.map((f) => (
+        <section>
+          <img src={src(f.shot)} alt={g.shots.find((s) => s.n === f.shot)?.alt[lang] ?? ''} width="1600" height="900" loading="lazy" />
+          <div><h2>{f.title[lang]}</h2><p class="lead">{f.text[lang]}</p></div>
+        </section>
+      ))}
+    </div>
+    <p class="back"><a href={href('/games', lang)}>{t('allGames')}</a></p>
+  </div>
+</Base>
+<style>
+  h1 { font-size: var(--h2); padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 2vw, 2rem); }
+  .store { display: grid; gap: 2rem; }
+  .stage > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .stage > :global([hidden]) { display: none; }
+  .media { min-width: 0; }
+  .media ul { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.75rem 4px 0.75rem; margin-inline: -4px; }
+  .media li { flex: 0 0 clamp(6.5rem, 11vw, 9rem); }
+  .media a { position: relative; display: block; opacity: 0.62; transition: opacity 0.2s; }
+  .media a:hover { opacity: 1; }
+  .media a[aria-current] { opacity: 1; box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--accent); margin: 6px; }
+  .media a:focus-visible { outline-offset: 0; opacity: 1; }
+  .media a img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .media svg { position: absolute; inset: 0; margin: auto; width: 2rem; fill: #fff; }
+  .side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-content: start; }
+  dl { display: grid; gap: 0.6rem; }
+  dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; }
+  .btn { justify-content: center; }
+  .soon { font-weight: 600; }
+  .features { display: grid; gap: clamp(3rem, 7vw, 6.5rem); padding-top: clamp(3.5rem, 8vw, 7rem); }
+  .features section { display: grid; gap: 1.25rem 3rem; align-items: center; }
+  .features h2 { margin-bottom: 1rem; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); }
+  .back { padding-top: clamp(3rem, 6vw, 5rem); font-weight: 600; }
+  @media (min-width: 62rem) {
+    .store { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 2.25rem; }
+    .side > img { max-width: 100%; }
+    .features section { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((box) => {
+    const reel = box.querySelector<HTMLElement>('[data-reel]')!, video = reel.querySelector('video')!;
+    const big = box.querySelector<HTMLImageElement>('.stage > img')!, links = [...box.querySelectorAll<HTMLAnchorElement>('ul a')];
+    links.forEach((a) => a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const isVideo = 'video' in a.dataset;
+      reel.hidden = !isVideo; big.hidden = isVideo;
+      if (isVideo) video.play().catch(() => {}); else { video.pause(); big.src = a.href; big.alt = a.dataset.alt!; }
+      links.forEach((l) => (l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    }));
+  });
+</script>

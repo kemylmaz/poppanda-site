@@ -1,0 +1,32 @@
+---
+import { small } from '../data/games';
+import { short } from '../data/mark';
+import { href, t as tr, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = tr(lang);
+---
+<ul class="small">
+  {small.map((g) => (
+    <li>
+      {g.icon
+        ? <img src={g.icon} alt="" width="96" height="96" loading="lazy" />
+        : <svg viewBox="40 -306 286 326" width="96" height="96" aria-hidden="true"><path d={short.tick} style={`--own:${g.accent}`} class="own" /></svg>}
+      <div>
+        <h3><a href={href(`/games/${g.slug}`, lang)}>{g.title}</a></h3>
+        <p class="soft">{g.line[lang]}</p>
+        {g.play && <a class="play" href={g.play} aria-label={`${t('playShort')}: ${g.title}`}>{t('playShort')}</a>}
+      </div>
+    </li>
+  ))}
+</ul>
+<style>
+  .own { fill: var(--own); }
+  :global([data-theme='dark']) .own { fill: color-mix(in srgb, var(--own), #fff 40%); }
+  .small { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 2.5rem 2.5rem; }
+  li { display: grid; grid-template-columns: 6rem 1fr; gap: 1.1rem; align-items: start; }
+  img { border-radius: 22%; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: 0.08em; }
+  p { margin-top: 0.3rem; line-height: 1.4; }
+  .play { display: inline-block; padding-block: 0.6rem; font-weight: 600; }
+</style>

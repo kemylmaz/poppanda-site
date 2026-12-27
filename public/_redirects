@@ -1,0 +1,8 @@
+/about/* /members/ 301
+/about /members/ 301
+/tr/about/* /tr/members/ 301
+/tr/about /tr/members/ 301
+/blog/* / 301
+/blog / 301
+/tr/blog/* /tr/ 301
+/tr/blog /tr/ 301

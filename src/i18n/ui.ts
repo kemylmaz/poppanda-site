@@ -1,139 +1,65 @@
-export const languages = { en: 'EN', tr: 'TR' } as const;
-export type Lang = keyof typeof languages;
-export const defaultLang: Lang = 'en';
+export type Lang = 'en' | 'tr';
+export type L = Record<Lang, string>;
+export const langs: Lang[] = ['en', 'tr'];
 
-export const ui = {
-  en: {
-    'skip': 'Skip to content',
-    'nav.home': 'Home',
-    'nav.primary': 'Primary',
-    'nav.games': 'Games',
-    'nav.blog': 'Blog',
-    'nav.about': 'About',
-    'nav.contact': 'Contact us',
-
-    'home.kicker': 'Poppanda Interactive',
-    'home.title': 'Indie game studio based in Türkiye',
-    'home.lead':
-      'We make cozy tycoon and automation games, built around small playful minigames, and ship them to mobile and PC at the same time.',
-    'home.cta.games': 'See the games',
-    'home.featured': 'Play now',
-    'home.playLead': 'Playable in the browser, no download.',
-    'home.all': 'Everything',
-
-    'games.kicker': 'Selected projects',
-    'stat.games': 'Projects',
-    'stat.since': 'Studio since',
-    'stat.people': 'People',
-    'games.title': 'Games',
-    'games.lead': 'Things you can play, or will be able to soon.',
-    'blog.kicker': 'Notes & videos',
-    'empty.title': 'Nothing posted yet',
-    'empty.channel': 'Go to the YouTube channel',
-    'blog.title': 'Blog',
-    'blog.lead': 'What we are building, what we shipped, and the odd video.',
-    'blog.video': 'Video',
-    'blog.back': 'All posts',
-    'about.kicker': 'The studio',
-    'about.title': 'About',
-    'about.lead': 'Who is behind this',
-    'about.team': 'Team',
-
-    'status.released': 'Released',
-    'status.in-development': 'In development',
-    'status.prototype': 'Prototype',
-
-    'game.role': 'Role',
-    'game.engine': 'Engine',
-    'game.platforms': 'Platforms',
-    'game.year': 'Year',
-    'game.status': 'Status',
-    'game.play': 'Play it',
-    'game.source': 'Source code',
-    'game.steam': 'View on Steam',
-    'game.former': 'Previously',
-    'game.back': 'All games',
-
-    'contact.title': "Let's talk",
-    'contact.lead': 'Work, collaboration, or just to say hello.',
-    'footer.rights': 'All rights reserved.',
-    'empty': 'Nothing here yet. Soon.',
+const ui = {
+  skip: { en: 'Skip to content', tr: 'İçeriğe geç' },
+  nav: { en: 'Main', tr: 'Ana menü' },
+  home: { en: 'Home', tr: 'Ana sayfa' },
+  games: { en: 'Games', tr: 'Oyunlar' },
+  members: { en: 'Members', tr: 'Üyeler' },
+  dark: { en: 'Dark mode', tr: 'Karanlık mod' },
+  language: { en: 'Language', tr: 'Dil' },
+  homeTitle: { en: 'PC games by Kemal Yılmaz', tr: 'Kemal Yılmaz’dan bilgisayar oyunları' },
+  homeLead: {
+    en: 'Kemal plus “complete” makes Kemplete. These are the games I’m working on.',
+    tr: 'Kemal ile “complete” birleşince Kemplete oldu. Üzerinde çalıştığım oyunlar bunlar.',
   },
-  tr: {
-    'skip': 'İçeriğe geç',
-    'nav.home': 'Ana sayfa',
-    'nav.primary': 'Ana menü',
-    'nav.games': 'Oyunlar',
-    'nav.blog': 'Blog',
-    'nav.about': 'Hakkımızda',
-    'nav.contact': 'İletişim',
-
-    'home.kicker': 'Poppanda Interactive',
-    'home.title': 'Türkiye merkezli bağımsız oyun stüdyosu',
-    'home.lead':
-      'Küçük ve eğlenceli mini oyunlar üzerine kurulu cozy tycoon ve otomasyon oyunları yapıyoruz; mobil ve bilgisayara aynı anda çıkarıyoruz.',
-    'home.cta.games': 'Oyunlara bak',
-    'home.featured': 'Şimdi oyna',
-    'home.playLead': 'Tarayıcıda oynanır, indirmek gerekmez.',
-    'home.all': 'Hepsi',
-
-    'games.kicker': 'Seçilmiş projeler',
-    'stat.games': 'Proje',
-    'stat.since': 'Stüdyo',
-    'stat.people': 'Kişi',
-    'games.title': 'Oyunlar',
-    'games.lead': 'Oynayabileceğin, ya da yakında oynayabileceğin şeyler.',
-    'blog.kicker': 'Notlar ve videolar',
-    'empty.title': 'Henüz bir şey yok',
-    'empty.channel': 'YouTube kanalına git',
-    'blog.title': 'Blog',
-    'blog.lead': 'Ne geliştiriyoruz, ne çıkardık, arada bir de video.',
-    'blog.video': 'Video',
-    'blog.back': 'Tüm yazılar',
-    'about.kicker': 'Stüdyo',
-    'about.title': 'Hakkımızda',
-    'about.lead': 'Bunların arkasındaki ekip',
-    'about.team': 'Ekip',
-
-    'status.released': 'Yayında',
-    'status.in-development': 'Geliştiriliyor',
-    'status.prototype': 'Prototip',
-
-    'game.role': 'Rol',
-    'game.engine': 'Motor',
-    'game.platforms': 'Platformlar',
-    'game.year': 'Yıl',
-    'game.status': 'Durum',
-    'game.play': 'Oyna',
-    'game.source': 'Kaynak kod',
-    'game.steam': 'Steam sayfası',
-    'game.former': 'Eski adı',
-    'game.back': 'Tüm oyunlar',
-
-    'contact.title': 'Konuşalım',
-    'contact.lead': 'İş, ortak proje, ya da sadece merhaba demek için.',
-    'footer.rights': 'Tüm hakları saklıdır.',
-    'empty': 'Burası şimdilik boş. Yakında.',
+  steam: { en: 'Wishlist on Steam', tr: 'Steam’de istek listesine ekle' },
+  steamSoon: { en: 'Steam page in preparation', tr: 'Steam sayfası hazırlanıyor' },
+  more: { en: 'See the game', tr: 'Oyuna bak' },
+  play: { en: 'Play in the browser', tr: 'Tarayıcıda oyna' },
+  playShort: { en: 'Play', tr: 'Oyna' },
+  smallTitle: { en: 'Small games', tr: 'Küçük oyunlar' },
+  smallLead: {
+    en: 'Prototypes built in days or weeks. Most of them run in the browser.',
+    tr: 'Günler ya da haftalar içinde yaptığım prototipler. Çoğu tarayıcıda açılıyor.',
   },
-} as const;
+  compTitle: { en: 'Competitions', tr: 'Yarışmalar' },
+  gamesLead: {
+    en: 'Three PC games in the making, and the small ones that came along the way.',
+    tr: 'Yapım aşamasında üç bilgisayar oyunu ve yol üstünde çıkan küçükler.',
+  },
+  pc: { en: 'PC games', tr: 'Bilgisayar oyunları' },
+  developer: { en: 'Developer', tr: 'Geliştirici' },
+  myPart: { en: 'Kemal’s part', tr: 'Kemal’in işi' },
+  genre: { en: 'Genre', tr: 'Tür' },
+  players: { en: 'Players', tr: 'Oyuncu' },
+  release: { en: 'Release', tr: 'Çıkış' },
+  engine: { en: 'Made with', tr: 'Motor' },
+  formerly: { en: 'Formerly', tr: 'Eski adı' },
+  media: { en: 'Video and screenshots', tr: 'Video ve ekran görüntüleri' },
+  video: { en: 'Video', tr: 'Video' },
+  shot: { en: 'Screenshot', tr: 'Ekran görüntüsü' },
+  pause: { en: 'Pause video', tr: 'Videoyu durdur' },
+  resume: { en: 'Play video', tr: 'Videoyu oynat' },
+  allGames: { en: 'All games', tr: 'Tüm oyunlar' },
+  experience: { en: 'Experience', tr: 'Deneyim' },
+  education: { en: 'Education', tr: 'Eğitim' },
+  tools: { en: 'Tools', tr: 'Araçlar' },
+  languages: { en: 'Languages', tr: 'Diller' },
+  works: { en: 'Games', tr: 'Oyunlar' },
+  cv: { en: 'Download CV (PDF)', tr: 'CV’yi indir (PDF)' },
+  write: { en: 'Write to me', tr: 'Bana yaz' },
+  elsewhere: { en: 'Elsewhere', tr: 'Başka yerlerde' },
+  notFound: { en: 'This page doesn’t exist', tr: 'Böyle bir sayfa yok' },
+  notFoundLead: { en: 'It may have moved when the site was rebuilt.', tr: 'Site yenilenirken taşınmış olabilir.' },
+} satisfies Record<string, L>;
 
-export function useTranslations(lang: Lang) {
-  return function t(key: keyof (typeof ui)[typeof defaultLang]): string {
-    return (ui[lang] as Record<string, string>)[key] ?? ui[defaultLang][key];
-  };
-}
+export const t = (lang: Lang) => (key: keyof typeof ui) => ui[key][lang];
 
-/** Prefixes a path with the language segment. `/games` -> `/tr/games` */
-export function localizePath(path: string, lang: Lang): string {
-  const clean = path.startsWith('/') ? path : `/${path}`;
-  return lang === defaultLang ? clean : `/${lang}${clean === '/' ? '' : clean}`;
-}
-
-/**
- * Canonical form of a path: language prefix plus a trailing slash, matching
- * the URLs the site actually serves.
- */
-export function canonicalPath(path: string, lang: Lang): string {
-  const localized = localizePath(path, lang);
-  return localized.endsWith('/') ? localized : `${localized}/`;
+/** `/games` -> `/tr/games/` */
+export function href(path: string, lang: Lang): string {
+  const p = (lang === 'tr' ? '/tr' : '') + path;
+  return p.endsWith('/') ? p : `${p}/`;
 }

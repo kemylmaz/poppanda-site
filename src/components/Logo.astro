@@ -1,0 +1,8 @@
+---
+/** The name as the logo. `short` is the k with the tick, for places where the full name stands nearby. */
+import { word, short as s } from '../data/mark';
+const { short = false } = Astro.props as { short?: boolean };
+---
+{short
+  ? <svg fill="currentColor" viewBox={s.box.join(' ')} aria-hidden="true"><path d={s.k} /><path d={s.tick} fill="var(--brand)" /></svg>
+  : <svg fill="currentColor" viewBox={word.box.join(' ')} aria-hidden="true">{word.letters.map((d, i) => <path d={d} fill={i === 4 ? 'var(--brand)' : undefined} />)}</svg>}

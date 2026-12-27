@@ -1,62 +1,17 @@
 ---
-import { useTranslations, type Lang } from '../i18n/ui';
-import { site } from '../data/projects';
-
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const t = useTranslations(lang);
-const year = new Date().getFullYear();
+import { site } from '../data/site';
+import { member } from '../data/member';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
 ---
-
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="call" id="contact">
-      <h2>{t('contact.title')}</h2>
-      <p class="lead">{t('contact.lead')}</p>
-      <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
-    </div>
-
-    <p class="fine">© {year} {site.name}. {t('footer.rights')}</p>
-  </div>
+<footer class="wrap">
+  <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
+  <ul>{member.links.map(([name, url]) => <li><a href={url} rel="me noopener">{name}</a></li>)}</ul>
+  <p class="soft">{lang === 'en' ? 'Kemplete, Bandırma, Türkiye' : 'Kemplete, Bandırma'}</p>
 </footer>
-
 <style>
-  .site-foot {
-    background: var(--navy-deep);
-    color: var(--bg);
-    border-top: 3px solid var(--line);
-    padding-block: var(--space-6) var(--space-5);
-    margin-top: var(--space-7);
-    --ink: var(--bg);
-    --ink-soft: #B7AEE8;
-    --surface: #221A5E;
-    --line: var(--bg);
-    --shadow-color: #0B0824;
-  }
-
-  .call { margin-bottom: var(--space-5); }
-  .call h2 { font-size: var(--step-4); margin-bottom: 0.15em; }
-  .call .lead { color: var(--ink-soft); }
-
-  .mail {
-    display: inline-block;
-    margin-top: var(--space-3);
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: 800;
-    color: var(--yellow);
-    text-decoration-color: transparent;
-    transition: text-decoration-color var(--fast) var(--ease-out);
-    word-break: break-word;
-  }
-
-  .mail:hover { text-decoration-color: var(--yellow); }
-
-  .fine {
-    margin: 0;
-    padding-top: var(--space-4);
-    border-top: 3px solid rgba(255, 246, 220, 0.3);
-    font-size: var(--step--1);
-    color: var(--ink-soft);
-  }
+  footer { padding-block: clamp(5rem, 11vw, 10rem) 2.5rem; display: grid; gap: 1.5rem; }
+  .mail { font-size: var(--h2); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; justify-self: start; text-decoration-thickness: 0.05em; overflow-wrap: anywhere; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  li a { display: inline-block; padding-block: 0.5rem; }
 </style>

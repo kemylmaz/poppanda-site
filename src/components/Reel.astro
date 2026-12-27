@@ -1,0 +1,38 @@
+---
+/** A silent looping clip with a pause button. Plays only while on screen, never with reduced motion. */
+import { t as tr, type Lang } from '../i18n/ui';
+const { slug, lang, label } = Astro.props as { slug: string; lang: Lang; label: string };
+const t = tr(lang);
+---
+<div class="reel" data-reel>
+  <video muted loop playsinline preload="none" width="1280" height="720" poster={`/media/${slug}/poster.webp`} aria-label={label}>
+    <source src={`/media/${slug}/reel.mp4`} type="video/mp4" />
+  </video>
+  <button type="button" data-pause={t('pause')} data-play={t('resume')} aria-label={t('resume')}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 5h4v14H7zM13 5h4v14h-4z" /><path class="b" d="M8 5l11 7-11 7z" /></svg>
+  </button>
+</div>
+<style>
+  .reel { position: relative; background: #000; }
+  video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  button { position: absolute; right: 0.75rem; bottom: 0.75rem; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; display: grid; place-items: center; cursor: pointer; }
+  svg { width: 1.25rem; }
+  .a { display: none; }
+  .on .a { display: block; }
+  .on .b { display: none; }
+</style>
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target as HTMLVideoElement;
+    if (e.isIntersecting) { if (!v.dataset.held) v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.25 });
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((box) => {
+    const v = box.querySelector('video')!, b = box.querySelector('button')!;
+    if (still) v.dataset.held = '1';
+    const paint = () => { box.classList.toggle('on', !v.paused); b.setAttribute('aria-label', (v.paused ? b.dataset.play : b.dataset.pause)!); };
+    v.addEventListener('play', paint); v.addEventListener('pause', paint);
+    b.addEventListener('click', () => { if (v.paused) { delete v.dataset.held; v.play(); } else { v.dataset.held = '1'; v.pause(); } });
+    seen.observe(v);
+  });
+</script>

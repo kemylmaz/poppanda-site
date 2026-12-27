@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { t as tr } from '../i18n/ui';
+const t = tr('en');
+---
+<Base lang="en" path="/404" title={t('notFound')} description={t('notFoundLead')}>
+  <div class="wrap" style="display:grid;gap:1.5rem;justify-items:start;padding-top:clamp(2rem,8vw,7rem)">
+    <h1>{t('notFound')}</h1><p class="lead">{t('notFoundLead')}</p><a class="btn" href="/games/">{t('games')}</a>
+  </div>
+</Base>

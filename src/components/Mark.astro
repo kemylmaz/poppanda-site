@@ -1,0 +1,11 @@
+---
+import { word } from '../data/mark';
+---
+<svg class="mark" viewBox={word.box.join(' ')} aria-hidden="true" focusable="false">
+  {word.letters.map((d, i) => i !== 4 && <path d={d} />)}
+  <path class="tick" d={word.letters[4]} />
+</svg>
+<style>
+  .mark { width: 100%; fill: currentColor; overflow: visible; }
+  .tick { fill: var(--brand); }
+</style>

@@ -1,35 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
-import GameRow from '../components/GameRow.astro';
-import { useTranslations, type Lang } from '../i18n/ui';
-import { games } from '../data/projects';
-
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const t = useTranslations(lang);
+import SmallGames from '../components/SmallGames.astro';
+import { flagships } from '../data/games';
+import { href, t as tr, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = tr(lang);
 ---
-
-<Base lang={lang} path="/games" title={t('games.title')} description={t('games.lead')}>
-  <section class="section">
-    <div class="wrap">
-      <header class="intro">
-        <span class="kicker">{t('games.kicker')}</span>
-        <h1>{t('games.title')}</h1>
-        <p class="lead">{t('games.lead')}</p>
-      </header>
-
-      {games.length > 0 ? (
-        <div class="rows">
-          {games.map((game, i) => <GameRow game={game} lang={lang} index={i} />)}
-        </div>
-      ) : (
-        <p class="muted">{t('empty')}</p>
-      )}
-    </div>
+<Base lang={lang} path="/games" title={t('games')} description={t('gamesLead')}>
+  <section class="wrap top"><h1>{t('games')}</h1><p class="lead">{t('gamesLead')}</p></section>
+  <section class="wrap" aria-label={t('pc')}>
+    <ul class="shelf">
+      {flagships.map((g) => (
+        <li>
+          <a href={href(`/games/${g.slug}`, lang)}>
+            <img src={`/media/${g.slug}/capsule.webp`} alt="" width="1232" height="706" />
+            <h2>{g.title}</h2>
+          </a>
+          <p>{g.line[lang]}</p>
+          <p class="soft">{g.release[lang]}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="wrap block">
+    <h2>{t('smallTitle')}</h2>
+    <SmallGames lang={lang} />
   </section>
 </Base>
-
 <style>
-  .intro { margin-bottom: var(--space-6); }
-  .rows { border-bottom: 3px solid var(--line); }
+  .top { padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); display: grid; gap: 1.25rem; }
+  .shelf { display: grid; gap: 2.5rem 1.5rem; }
+  .shelf a { text-decoration: none; }
+  .shelf h2 { font-size: var(--h3); margin-block: 1rem 0.3rem; }
+  .shelf a:hover h2 { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+  .block h2 { margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  @media (min-width: 48rem) { .shelf { grid-template-columns: repeat(3, 1fr); } }
 </style>

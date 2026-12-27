@@ -1,205 +1,88 @@
 ---
 import Base from '../layouts/Base.astro';
-import { Image } from 'astro:assets';
-import mark from '../assets/mark.png';
-import GameRow from '../components/GameRow.astro';
-import { useTranslations, localizePath, type Lang } from '../i18n/ui';
-import { games, team } from '../data/projects';
-import { postsFor, slugOf, formatDate } from '../lib/blog';
-
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const t = useTranslations(lang);
-
-const playable = games.filter((g) => g.playable);
-const latestPosts = (await postsFor(lang)).slice(0, 3);
-
-const stats = [
-  { value: String(games.length), label: t('stat.games') },
-  { value: '2026', label: t('stat.since') },
-  { value: String(team.length), label: t('stat.people') },
-];
+import Mark from '../components/Mark.astro';
+import Reel from '../components/Reel.astro';
+import SmallGames from '../components/SmallGames.astro';
+import Competitions from '../components/Competitions.astro';
+import { flagships } from '../data/games';
+import { member } from '../data/member';
+import { href, t as tr, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = tr(lang);
 ---
-
-<Base lang={lang} path="/" title={t('home.title')} description={t('home.lead')}>
-  <section class="hero">
-    <div class="wrap hero__inner">
-      <div class="hero__text">
-        <span class="kicker">{t('home.kicker')}</span>
-        <h1>{t('home.title')}</h1>
-        <p class="lead">{t('home.lead')}</p>
-
-        <div class="actions">
-          <a class="btn btn--primary" href={localizePath('/games', lang)}>{t('home.cta.games')}</a>
-          <a class="btn btn--ghost" href={localizePath('/about', lang)}>{t('nav.about')}</a>
-        </div>
+<Base lang={lang} path="/" title={t('homeTitle')} description={flagships.map((g) => g.title).join(', ')}>
+  <section class="hero wrap" data-hero>
+    <Mark />
+    <div class="say">
+      <div class="who">
+      <h1>{t('homeTitle')}</h1>
+      <p class="lead">{t('homeLead')}</p>
       </div>
-
-      <div class="hero__mark">
-        <Image src={mark} alt="" densities={[1, 2]} loading="eager" />
-      </div>
+      <ul>
+        {flagships.map((g) => <li><a href={href(`/games/${g.slug}`, lang)} data-g={g.slug}>{g.title}</a></li>)}
+        <li><a href={href('/members', lang)} data-g="me">{member.name}</a></li>
+      </ul>
     </div>
-
-    <dl class="stats wrap">
-      {stats.map((stat) => (
-        <div>
-          <dt>{stat.label}</dt>
-          <dd>{stat.value}</dd>
-        </div>
-      ))}
-    </dl>
   </section>
 
-  {playable.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <header class="head" data-reveal>
-          <div>
-            <h2>{t('home.featured')}</h2>
-            <p class="head__note muted">{t('home.playLead')}</p>
-          </div>
-        </header>
-
-        <div class="rows">
-          {playable.map((game, i) => <GameRow game={game} lang={lang} index={i} />)}
+  {flagships.map((g) => (
+    <article class="game">
+      <Reel slug={g.slug} lang={lang} label={g.full} />
+      <div class="wrap text">
+        <h2>{g.title}</h2>
+        <div>
+          <p class="lead">{g.text[lang]}</p>
+          <p class="go">
+            {g.steam && <a class="btn" href={g.steam}>{t('steam')}</a>}
+            <a href={href(`/games/${g.slug}`, lang)} aria-label={`${t('more')}: ${g.title}`}>{t('more')}</a>
+          </p>
         </div>
       </div>
-    </section>
-  )}
+    </article>
+  ))}
 
-  {latestPosts.length > 0 && (
-    <section class="section band">
-      <div class="wrap">
-        <header class="head" data-reveal>
-          <h2>{t('blog.title')}</h2>
-          <a class="more" href={localizePath('/blog', lang)}>{t('blog.back')}</a>
-        </header>
+  <section class="wrap block">
+    <div class="head"><h2>{t('smallTitle')}</h2><p class="lead soft">{t('smallLead')}</p></div>
+    <SmallGames lang={lang} />
+  </section>
 
-        <ul class="posts">
-          {latestPosts.map((post, i) => (
-            <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
-              <a href={localizePath(`/blog/${slugOf(post)}`, lang)}>
-                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, lang)}</time>
-                <h3>{post.data.title}</h3>
-                {post.data.summary && <p class="muted">{post.data.summary}</p>}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
-
+  <section class="wrap block split">
+    <h2>{t('compTitle')}</h2>
+    <Competitions lang={lang} />
+  </section>
 </Base>
-
 <style>
-  .hero { padding-top: var(--space-6); }
-
-  .hero__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-5);
-  }
-
-  .hero h1 { max-width: 12ch; }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-5);
-  }
-
-  /* The panda leans a little and straightens up when the pointer arrives. */
-  .hero__mark img {
-    width: min(100%, 15rem);
-    margin-inline: auto;
-    transform: rotate(-3deg);
-    transition: transform 400ms var(--ease-out);
-  }
-
-  .hero__mark:hover img { transform: rotate(0deg) translateY(-6px); }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-    gap: var(--space-4);
-    margin-block: var(--space-6);
-    padding-top: var(--space-4);
-    border-top: 3px solid var(--line);
-  }
-
-  .stats div { display: grid; gap: 0.15rem; }
-
-  .stats dt {
-    order: 2;
-    font-size: var(--step--1);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--ink-soft);
-  }
-
-  .stats dd {
-    order: 1;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--step-3);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
-  }
-
-  .head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-3);
-    flex-wrap: wrap;
-    margin-bottom: var(--space-4);
-  }
-
-  .head h2 { margin: 0; }
-  .head__note { margin: 0.35rem 0 0; font-size: var(--step--1); }
-
-  .more {
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    text-decoration-color: var(--orange);
-  }
-
-  .rows { border-bottom: 3px solid var(--line); }
-
-  .posts { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--line); }
-  .posts li { border-bottom: 3px solid var(--line); }
-
-  .posts a {
-    display: block;
-    padding: var(--space-3);
-    text-decoration: none;
-    transition: background var(--fast) var(--ease-out);
-  }
-
-  .posts a:hover, .posts a:focus-visible { background: var(--surface); }
-
-  .posts time {
-    font-family: var(--font-display);
-    font-size: var(--step--1);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .posts h3 { margin: 0.2rem 0 0.3rem; }
-  .posts p { margin: 0; }
-
-  @media (max-width: 56rem) {
-    .hero__inner { grid-template-columns: 1fr; }
-    .hero__mark { order: -1; }
-    .hero__mark img { width: min(52%, 11rem); }
+  .hero { display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); align-content: center; padding-block: clamp(1.5rem, 3vw, 3rem) clamp(3rem, 7vw, 6rem); }
+  .say, .who { display: grid; gap: 1.5rem; align-content: start; }
+  h1 { font-size: var(--h2); line-height: 1.02; }
+  ul { display: grid; font-size: var(--h3); font-weight: 600; letter-spacing: -0.018em; justify-items: start; }
+  .say a { display: inline-block; padding-block: 0.3rem; text-decoration-color: var(--line); }
+  .say a:hover, .hero[data-on] .say a.on { text-decoration-color: currentColor; }
+  .game { padding-bottom: clamp(3.5rem, 8vw, 7.5rem); }
+  .game :global(.reel video) { max-height: 88vh; }
+  .text { display: grid; gap: 1.25rem 3rem; padding-top: clamp(1.5rem, 3vw, 2.75rem); }
+  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+  .go a:not(.btn) { padding-block: 0.7rem; font-weight: 600; }
+  .head { display: grid; gap: 0.75rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .block:first-of-type { padding-top: 0; }
+  .split { display: grid; gap: 2rem 3rem; }
+  @media (min-width: 60rem) {
+    .hero { min-height: min(calc(100svh - 5rem), 62rem); }
+    .say, .text, .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+    .say { gap: 3rem; }
   }
 </style>
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const parts = hero.querySelectorAll<HTMLElement | SVGElement>('[data-g]');
+  const set = (g?: string) => {
+    if (g) hero.dataset.on = g; else delete hero.dataset.on;
+    parts.forEach((p) => p.classList.toggle('on', p.dataset.g === g));
+  };
+  parts.forEach((p) => {
+    p.addEventListener('pointerenter', (e) => { if ((e as PointerEvent).pointerType !== 'touch') set(p.dataset.g); });
+    p.addEventListener('pointerleave', () => set());
+    p.addEventListener('focusin', () => set(p.dataset.g));
+    p.addEventListener('focusout', () => set());
+  });
+</script>
