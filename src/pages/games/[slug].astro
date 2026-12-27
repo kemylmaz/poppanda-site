@@ -1,11 +1,7 @@
 ---
 import Flagship from '../../views/Flagship.astro';
-import Small from '../../views/Small.astro';
-import { flagships, small } from '../../data/games';
-export const getStaticPaths = () => [
-  ...flagships.map((game) => ({ params: { slug: game.slug }, props: { game, big: true } })),
-  ...small.map((game) => ({ params: { slug: game.slug }, props: { game, big: false } })),
-];
-const { game, big } = Astro.props as any;
+import { flagships } from '../../data/games';
+export const getStaticPaths = () => flagships.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+const { game } = Astro.props;
 ---
-{big ? <Flagship lang="en" game={game} /> : <Small lang="en" game={game} />}
+<Flagship lang="en" game={game} />

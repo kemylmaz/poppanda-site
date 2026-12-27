@@ -1,0 +1,54 @@
+---
+/** One person in detail. */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Competitions from '../components/Competitions.astro';
+import portrait from '../assets/member/kemal-yilmaz.png';
+import { flagships } from '../data/games';
+import { member as m } from '../data/member';
+import { site } from '../data/site';
+import { href, t as tr, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = tr(lang);
+const facts = [[t('tools'), m.tools], [t('languages'), m.languages[lang]], [t('interests'), m.interests[lang]]];
+---
+<Base lang={lang} path={`/members/${m.slug}`} title={m.name} description={`${m.name}. ${m.role[lang]}.`}>
+  <section class="wrap who split">
+    <Image src={portrait} alt={m.name} width={591} loading="eager" class="portrait" />
+    <div>
+      <h1>{m.name}</h1>
+      <p class="lead">{m.role[lang]}</p>
+      {m.bio.map((p) => <p>{p[lang]}</p>)}
+      <p class="go"><a class="btn" href={m.cv}>{t('cv')}</a><a href={`mailto:${site.email}`}>{t('write')}</a></p>
+    </div>
+  </section>
+
+  <section class="wrap block split">
+    <h2>{t('experience')}</h2>
+    <ul class="rows">
+      {m.experience.map((r) => <li><p class="soft">{r.when[lang]}</p><div><h3>{r.url ? <a href={r.url}>{r.title[lang]}</a> : r.title[lang]}</h3>{r.note && <p>{r.note[lang]}</p>}</div></li>)}
+    </ul>
+  </section>
+  <section class="wrap block split">
+    <h2>{t('works')}</h2>
+    <ul class="rows">
+      {flagships.map((g) => <li><p class="soft">{g.release[lang]}</p><div><h3><a href={href(`/games/${g.slug}`, lang)}>{g.full}</a></h3><p>{g.part[lang]}</p></div></li>)}
+    </ul>
+  </section>
+  <section class="wrap block split"><h2>{t('compTitle')}</h2><Competitions lang={lang} /></section>
+  <section class="wrap block split">
+    <h2>{t('education')}</h2>
+    <ul class="rows">
+      {m.education.map((r) => <li><p class="soft">{r.when[lang]}</p><div><h3>{r.title[lang]}</h3>{r.note && <p>{r.note[lang]}</p>}</div></li>)}
+    </ul>
+  </section>
+  <section class="wrap block split">
+    <h2>{t('also')}</h2>
+    <ul class="rows">{facts.map(([k, v]) => <li><p class="soft">{k}</p><p>{v}</p></li>)}</ul>
+  </section>
+</Base>
+<style>
+  .who { padding-top: clamp(1rem, 2vw, 2rem); align-items: end; }
+  .who > div { display: grid; gap: 1.25rem; }
+  h3 { margin-bottom: 0.35rem; }
+</style>

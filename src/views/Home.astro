@@ -1,59 +1,48 @@
 ---
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
-import Reel from '../components/Reel.astro';
-import SmallGames from '../components/SmallGames.astro';
-import Competitions from '../components/Competitions.astro';
 import { flagships } from '../data/games';
 import { href, t as tr, type Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 const t = tr(lang);
 ---
 <Base lang={lang} path="/" title={t('homeTitle')} description={flagships.map((g) => g.title).join(', ')}>
-  <section class="hero wrap">
+  <div class="wrap">
     <Mark />
-    <div class="split">
-      <h1>{t('homeTitle')}</h1>
-      <p class="lead">{t('homeLead')}</p>
-    </div>
-  </section>
-
-  <div class="wrap games">
-    {flagships.map((g) => (
-      <article class="show">
-        <Reel slug={g.slug} lang={lang} label={g.full} />
-        <div class="text">
-          <h2>{g.title}</h2>
-          <p>{g.text[lang]}</p>
-          <p class="soft">{g.genre[lang]}<br />{g.release[lang]}</p>
-          <p class="go">
-            {g.steam && <a class="btn" href={g.steam}>{t('steam')}</a>}
-            <a href={href(`/games/${g.slug}`, lang)} aria-label={`${t('more')}: ${g.title}`}>{t('more')}</a>
-          </p>
-        </div>
-      </article>
-    ))}
+    <h1>{t('homeTitle')}</h1>
+    <ul class="shelf">
+      {flagships.map((g) => (
+        <li>
+          <a href={href(`/games/${g.slug}`, lang)} data-card>
+            <span class="pic">
+              <img src={`/media/${g.slug}/capsule.webp`} alt="" width="1232" height="706" />
+              <video muted loop playsinline preload="none" src={`/media/${g.slug}/reel.mp4`} aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <h2>{g.title}</h2>
+          </a>
+          <p class="soft">{g.release[lang]}</p>
+        </li>
+      ))}
+    </ul>
   </div>
-
-  <section class="wrap block">
-    <div class="head"><h2>{t('smallTitle')}</h2><p class="lead soft">{t('smallLead')}</p></div>
-    <SmallGames lang={lang} />
-  </section>
-
-  <section class="wrap block split">
-    <h2>{t('compTitle')}</h2>
-    <Competitions lang={lang} />
-  </section>
 </Base>
 <style>
-  .hero { display: grid; gap: clamp(2rem, 4vw, 3.5rem); padding-block: clamp(1rem, 2vw, 2rem) clamp(2.5rem, 4vw, 4rem); }
-  .hero .split { gap: 1rem 3rem; align-items: first baseline; }
-  .hero .lead { max-width: 24em; }
-  h1 { font-size: var(--h2); line-height: 1.02; }
-  .games { display: grid; gap: clamp(3.5rem, 6vw, 6rem); }
-  .text { display: grid; gap: 1.1rem; align-content: center; }
-  .text h2 { font-size: clamp(2rem, 1.3rem + 1.9vw, 3.25rem); }
-  .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
-  .go a:not(.btn) { padding-block: 0.7rem; font-weight: 600; }
-  .head { display: grid; gap: 0.75rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .wrap { padding-top: clamp(1rem, 2vw, 2rem); }
+  h1 { font-size: var(--h3); letter-spacing: -0.018em; padding-block: clamp(1.75rem, 3.5vw, 3.25rem) clamp(1.25rem, 2vw, 1.75rem); }
+  .pic { position: relative; display: block; }
+  video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
+  video.on { opacity: 1; }
 </style>
+<script>
+  // pointing at a game plays its clip over the cover
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-card]').forEach((card) => {
+      const v = card.querySelector('video')!;
+      let over = false;
+      const start = () => { over = true; v.play().then(() => v.classList.toggle('on', over)).catch(() => {}); };
+      const stop = () => { over = false; v.classList.remove('on'); v.pause(); };
+      card.addEventListener('pointerenter', start); card.addEventListener('pointerleave', stop);
+      card.addEventListener('focus', start); card.addEventListener('blur', stop);
+    });
+  }
+</script>
