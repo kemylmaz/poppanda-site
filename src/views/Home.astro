@@ -8,8 +8,10 @@ const t = tr(lang);
 ---
 <Base lang={lang} path="/" title={t('homeTitle')} description={flagships.map((g) => g.title).join(', ')}>
   <div class="wrap">
-    <Mark />
-    <h1>{t('homeTitle')}</h1>
+    <div class="intro">
+      <Mark />
+      <h1>{t('homeTitle')}</h1>
+    </div>
     <ul class="shelf">
       {flagships.map((g) => (
         <li>
@@ -27,8 +29,15 @@ const t = tr(lang);
   </div>
 </Base>
 <style>
-  .wrap { padding-top: clamp(1rem, 2vw, 2rem); }
-  h1 { font-size: var(--h3); letter-spacing: -0.018em; padding-block: clamp(1.75rem, 3.5vw, 3.25rem) clamp(1.25rem, 2vw, 1.75rem); }
+  .intro { display: grid; gap: 1.5rem; padding-block: clamp(1rem, 2vw, 1.5rem) clamp(1.25rem, 2.2vw, 2.25rem); }
+  h1 { font-size: var(--h3); letter-spacing: -0.018em; }
+  @media (min-width: 48rem) {
+    /* the name is as wide as the first two covers and never takes more than a third of the screen, so the games stay in view */
+    .intro { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+    .intro > :global(.mark) { grid-column: span 2; max-height: 30svh; }
+    /* on the letters' baseline: the p hangs 80 of 366 units below it */
+    h1 { font-size: clamp(1.375rem, 0.7rem + 1.5vw, 2.25rem); line-height: 1; padding-bottom: calc(min(14.2vw, 30svh, 18.2rem) * 0.215); }
+  }
   .pic { position: relative; display: block; }
   video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s; }
   video.on { opacity: 1; }
