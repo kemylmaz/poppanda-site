@@ -15,7 +15,6 @@ npm run build    # dist/ klasörüne statik çıktı
 ## İçerik nerede
 
 - Oyunlar: `src/data/games.ts`. `slug` sayfa adresini üretir.
-- Üye bilgileri ve yarışmalar: `src/data/member.ts`
 - Ad ve e-posta: `src/data/site.ts`
 - Arayüz metinleri: `src/i18n/ui.ts`
 - Görseller ve videolar: `public/media/<slug>/`

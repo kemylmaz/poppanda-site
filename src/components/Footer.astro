@@ -1,12 +1,12 @@
 ---
 import Contact from './Contact.astro';
-import { member } from '../data/member';
+import { site } from '../data/site';
 import type { Lang } from '../i18n/ui';
 const { lang } = Astro.props as { lang: Lang };
 ---
 <footer class="wrap">
   <Contact lang={lang} />
-  <ul>{member.links.map(([name, url]) => <li><a href={url} rel="me noopener">{name}</a></li>)}</ul>
+  <ul>{site.links.map(([name, url]) => <li><a href={url} rel="me noopener">{name}</a></li>)}</ul>
   <p class="soft">{lang === 'en' ? 'Kemplete, Bandırma, Türkiye' : 'Kemplete, Bandırma'}</p>
 </footer>
 <style>

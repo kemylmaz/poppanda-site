@@ -63,7 +63,7 @@ button { font: inherit; color: inherit; }
   .show { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 }
 
-/* covers side by side: games on the home page, people */
+/* covers side by side: games on the home page */
 .shelf { display: grid; gap: 2.5rem 1.5rem; }
 .shelf a { display: block; text-decoration: none; }
 .shelf h2 { font-size: var(--h3); line-height: 1.15; letter-spacing: -0.018em; margin-block: 1rem 0.2rem; }
@@ -71,10 +71,6 @@ button { font: inherit; color: inherit; }
 @media (min-width: 48rem) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .top { padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 3rem); }
-.portrait { width: 100%; max-width: 34.75rem; background: var(--brand); }
 .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
 .go a:not(.btn) { padding-block: 0.7rem; font-weight: 600; }
 
-/* rows of facts: jobs, competitions, schools */
-.rows > li { display: grid; gap: 0.25rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
-@media (min-width: 48rem) { .rows > li { grid-template-columns: 11rem 1fr; } }

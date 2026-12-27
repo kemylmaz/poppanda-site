@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 import { href, t as tr, type Lang } from '../i18n/ui';
 const { lang, path } = Astro.props as { lang: Lang; path: string };
 const t = tr(lang);
-const items = [['/', t('home')], ['/games', t('games')], ['/members', t('members')]] as const;
+const items = [['/', t('home')], ['/games', t('games')]] as const;
 const langs = [['en', 'EN', 'English'], ['tr', 'TR', 'Türkçe']] as const;
 const at = (p: string) => (path === p ? 'page' : p !== '/' && path.startsWith(p) ? 'true' : undefined);
 ---

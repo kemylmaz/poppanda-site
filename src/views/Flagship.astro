@@ -10,7 +10,7 @@ const facts = [[t('developer'), g.developer], [t('myPart'), g.part[lang]], [t('g
 ---
 <Base lang={lang} path={`/games/${g.slug}`} title={g.full} description={g.text[lang]} accent={g.accent} image={`/media/${g.slug}/capsule.webp`}>
   <div class="wrap">
-    <h1>{g.full}</h1>
+    <h1>{g.full}{g.guest && <span class="soft"> {t('madeBy')} {g.developer}</span>}</h1>
     <div class="store show">
       <section class="media" aria-label={t('media')} data-gallery>
         <div class="stage"><Reel slug={g.slug} lang={lang} label={g.full} /><img hidden width="1600" height="900" alt="" /></div>
@@ -39,6 +39,7 @@ const facts = [[t('developer'), g.developer], [t('myPart'), g.part[lang]], [t('g
 </Base>
 <style>
   h1 { font-size: var(--h2); padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 2vw, 2rem); }
+  h1 span { display: inline-block; margin-left: 0.6em; font-size: var(--lead); font-weight: 400; letter-spacing: 0; }
   .stage > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .stage > :global([hidden]) { display: none; }
   .media { min-width: 0; }

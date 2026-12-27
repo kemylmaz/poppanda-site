@@ -7,7 +7,7 @@ export interface Flagship {
   line: L;
   text: L;
   developer: string;
-  /** made at another studio: its name stands beside the title on the home page */
+  /** made at another studio: its name stands beside the title */
   guest?: true;
   part: L;
   genre: L;
@@ -22,7 +22,7 @@ export interface Flagship {
 export const flagships: Flagship[] = [
   {
     slug: 'xenfonia',
-    title: 'Xen’Fonia',
+    title: 'Xen’Fonia: Path of Fortune',
     full: 'Xen’Fonia: Path of Fortune',
     line: { en: 'Trade, pack the cart, roll the dice', tr: 'Pazarlık et, arabayı doldur, zarı at' },
     text: {
