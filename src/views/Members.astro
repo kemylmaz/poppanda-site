@@ -43,17 +43,15 @@ const lists = [[t('experience'), m.experience], [t('education'), m.education]] a
   </section>
 </Base>
 <style>
-  .who { display: grid; gap: 2rem 4rem; padding-top: clamp(1rem, 4vw, 3rem); align-items: end; }
+  .who { display: grid; gap: 2rem 3rem; padding-top: clamp(1rem, 2vw, 2rem); align-items: end; }
   .who img { width: min(100%, 34.75rem); }
   :global([data-theme='dark']) .who img { background: var(--brand); }
   .who > div { display: grid; gap: 1.25rem; }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
   .go a:not(.btn) { padding-block: 0.7rem; font-weight: 600; }
-  .split { display: grid; gap: 2rem 3rem; }
   .plain { display: grid; gap: 1rem; }
   h3 { margin-bottom: 0.25rem; }
   @media (min-width: 60rem) {
-    .who { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-    .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
+    .who { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
 </style>

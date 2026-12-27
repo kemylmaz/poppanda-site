@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { short } from '../data/mark';
+import Icon from '../components/Icon.astro';
 import type { Small } from '../data/games';
 import { href, t as tr, type Lang } from '../i18n/ui';
 const { lang, game: g } = Astro.props as { lang: Lang; game: Small };
@@ -8,7 +8,7 @@ const t = tr(lang);
 ---
 <Base lang={lang} path={`/games/${g.slug}`} title={g.title} description={g.line[lang]} accent={g.accent}>
   <div class="wrap page">
-    {g.icon ? <img src={g.icon} alt="" width="384" height="384" /> : <svg viewBox="40 -306 286 326" aria-hidden="true"><path d={short.tick} style={`--own:${g.accent}`} class="own" /></svg>}
+    <Icon game={g} size={384} />
     <div>
       <h1>{g.title}</h1>
       <p class="lead">{g.line[lang]}</p>
@@ -20,12 +20,9 @@ const t = tr(lang);
   </div>
 </Base>
 <style>
-  .own { fill: var(--own); }
-  :global([data-theme='dark']) .own { fill: color-mix(in srgb, var(--own), #fff 40%); }
   .page { display: grid; gap: 2rem 4rem; padding-top: clamp(1.5rem, 6vw, 5rem); }
-  img, svg { width: clamp(8rem, 26vw, 24rem); }
-  img { border-radius: 22%; }
-  .page > div { display: grid; gap: 1.5rem; justify-items: start; align-content: start; }
+  .page > :global(:first-child) { width: clamp(8rem, 26vw, 24rem); }
+  .page > div:last-child { display: grid; gap: 1.5rem; justify-items: start; align-content: start; }
   .back { font-weight: 600; }
   @media (min-width: 48rem) { .page { grid-template-columns: auto minmax(0, 1fr); } }
 </style>

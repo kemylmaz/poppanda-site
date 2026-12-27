@@ -10,8 +10,9 @@ const { lang } = Astro.props as { lang: Lang };
   <p class="soft">{lang === 'en' ? 'Kemplete, Bandırma, Türkiye' : 'Kemplete, Bandırma'}</p>
 </footer>
 <style>
-  footer { padding-block: clamp(5rem, 11vw, 10rem) 2.5rem; display: grid; gap: 1.5rem; }
+  footer { padding-block: clamp(5rem, 9vw, 9rem) 2.5rem; display: grid; gap: 1.5rem 3rem; align-items: end; }
   .mail { font-size: var(--h2); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; justify-self: start; text-decoration-thickness: 0.05em; overflow-wrap: anywhere; }
   ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   li a { display: inline-block; padding-block: 0.5rem; }
+  @media (min-width: 60rem) { footer { grid-template-columns: auto 1fr; } ul { justify-content: end; } }
 </style>

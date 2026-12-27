@@ -56,6 +56,13 @@ button { font: inherit; color: inherit; }
 }
 .btn:hover { background: var(--press); }
 
+/* the two column lines every page shares: heading + content, and picture + words */
+.split, .show { display: grid; gap: 1.5rem 3rem; }
+@media (min-width: 60rem) {
+  .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .show { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+}
+
 /* rows of facts: people, competitions, small games */
 .rows > li { display: grid; gap: 0.25rem 2rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
 @media (min-width: 48rem) { .rows > li { grid-template-columns: 11rem 1fr; } }

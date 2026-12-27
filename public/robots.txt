@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://poppanda.net/sitemap-index.xml
+Sitemap: https://kemplete.com/sitemap-index.xml

@@ -1,0 +1,14 @@
+---
+/** A small game's icon. Games without art get the tick on a tile in their own colour. */
+import { short } from '../data/mark';
+const { game: g, size, ...rest } = Astro.props;
+---
+{g.icon
+  ? <img src={g.icon} alt="" width={size} height={size} {...rest} />
+  : <svg viewBox="-69 -403 520 520" width={size} height={size} aria-hidden="true" style={`--own:${g.accent}`}><rect x="-69" y="-403" width="520" height="520" rx="114" /><path d={short.tick} /></svg>}
+<style>
+  img { border-radius: 22%; }
+  rect { fill: var(--own); }
+  path { fill: #fff; }
+  :global([data-theme='dark']) rect { fill: color-mix(in srgb, var(--own), #fff 22%); }
+</style>

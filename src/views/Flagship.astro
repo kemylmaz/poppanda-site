@@ -11,7 +11,7 @@ const facts = [[t('developer'), g.developer], [t('myPart'), g.part[lang]], [t('g
 <Base lang={lang} path={`/games/${g.slug}`} title={g.full} description={g.text[lang]} accent={g.accent} image={`/media/${g.slug}/capsule.webp`}>
   <div class="wrap">
     <h1>{g.full}</h1>
-    <div class="store">
+    <div class="store show">
       <section class="media" aria-label={t('media')} data-gallery>
         <div class="stage"><Reel slug={g.slug} lang={lang} label={g.full} /><img hidden width="1600" height="900" alt="" /></div>
         <ul>
@@ -28,7 +28,7 @@ const facts = [[t('developer'), g.developer], [t('myPart'), g.part[lang]], [t('g
     </div>
     <div class="features">
       {g.features.map((f) => (
-        <section>
+        <section class="show">
           <img src={src(f.shot)} alt={g.shots.find((s) => s.n === f.shot)?.alt[lang] ?? ''} width="1600" height="900" loading="lazy" />
           <div><h2>{f.title[lang]}</h2><p class="lead">{f.text[lang]}</p></div>
         </section>
@@ -39,7 +39,6 @@ const facts = [[t('developer'), g.developer], [t('myPart'), g.part[lang]], [t('g
 </Base>
 <style>
   h1 { font-size: var(--h2); padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 2vw, 2rem); }
-  .store { display: grid; gap: 2rem; }
   .stage > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .stage > :global([hidden]) { display: none; }
   .media { min-width: 0; }
@@ -57,14 +56,9 @@ const facts = [[t('developer'), g.developer], [t('myPart'), g.part[lang]], [t('g
   .btn { justify-content: center; }
   .soon { font-weight: 600; }
   .features { display: grid; gap: clamp(3rem, 7vw, 6.5rem); padding-top: clamp(3.5rem, 8vw, 7rem); }
-  .features section { display: grid; gap: 1.25rem 3rem; align-items: center; }
+  .features section { align-items: center; }
   .features h2 { margin-bottom: 1rem; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); }
   .back { padding-top: clamp(3rem, 6vw, 5rem); font-weight: 600; }
-  @media (min-width: 62rem) {
-    .store { grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr); gap: 2.25rem; }
-    .side > img { max-width: 100%; }
-    .features section { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-  }
 </style>
 <script>
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((box) => {
